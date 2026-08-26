@@ -2,12 +2,12 @@
 
 - [x] Finalizar seção de projetos
 - [x] Finalizar seção de contato
-- [X] Implementar lib de email
-- [X] Deploy
-- [X] Implementar smooth scroll
-- [X] Implementar o i18n
-- [ ] Implementar o modo claro/escuro
-- [ ] Fazer seção para prêmios? (ICPC Brazil Finalist)
+- [x] Implementar lib de email
+- [x] Deploy
+- [x] Implementar smooth scroll
+- [x] Implementar o i18n
+- [x] Implementar o modo claro/escuro
+- [x] Fazer seção para prêmios? (ICPC Brazil Finalist)
 - [ ] Fazer uma seção para o blog?
 
 # React + Vite

@@ -23,13 +23,13 @@ export const LoadingScreen = ({ onComplete }) => {
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-50 bg-black text-gray-100 flex flex-col items-center justify-center">
+    <div className="fixed inset-0 z-50 bg-gruvbox-nav text-gruvbox-fg flex flex-col items-center justify-center">
       <div className="mb-4 text-4xl font-mono font-bold">
         {text}
-        <span className="animate-blink ml-1">|</span>
+        <span className="animate-blink ml-1 text-gruvbox-orange">|</span>
       </div>
-      <div className="w-[200px] h-[2px] bg-gray-800 rounded relative overflow-hidden">
-        <div className="w-[40%] h-full bg-blue-500 shadow-[0_0_15px_#3b82f6] animate-loading-bar"></div>
+      <div className="w-[200px] h-[2px] bg-gruvbox-card rounded relative overflow-hidden">
+        <div className="w-[40%] h-full bg-gruvbox-yellow shadow-[0_0_15px_#D79921] animate-loading-bar"></div>
       </div>
     </div>
   );

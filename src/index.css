@@ -1,12 +1,66 @@
 @import 'tailwindcss';
 
+:root {
+  /* Default: Gruvbox Dark */
+  --gb-bg: #282828;
+  --gb-nav: #1D2021;
+  --gb-card: #3C3836;
+  --gb-border: #504945;
+  --gb-fg: #EBDBB2;
+  --gb-muted: #A89984;
+  --gb-red: #FB4934;
+  --gb-orange: #FE8019;
+  --gb-yellow: #D79921;
+  --gb-hover: #FABD2F;
+  --gb-green: #98971A;
+  --gb-aqua: #83A598;
+  --gb-purple: #D3869B;
+  --gb-error: #CC241D;
+}
+
+[data-theme="light"] {
+  /* Gruvbox Light */
+  --gb-bg: #FBF1C7;
+  --gb-nav: #F2E5BC;
+  --gb-card: #EBDBB2;
+  --gb-border: #D5C4A1;
+  --gb-fg: #3C3836;
+  --gb-muted: #665C54;
+  --gb-red: #9D0006;
+  --gb-orange: #D65D0E;
+  --gb-yellow: #B57614;
+  --gb-hover: #D79921;
+  --gb-green: #79740E;
+  --gb-aqua: #076678;
+  --gb-purple: #8F3F71;
+  --gb-error: #9D0006;
+}
+
+@theme {
+  --color-gruvbox-bg: var(--gb-bg);
+  --color-gruvbox-nav: var(--gb-nav);
+  --color-gruvbox-card: var(--gb-card);
+  --color-gruvbox-border: var(--gb-border);
+  --color-gruvbox-fg: var(--gb-fg);
+  --color-gruvbox-muted: var(--gb-muted);
+  --color-gruvbox-red: var(--gb-red);
+  --color-gruvbox-orange: var(--gb-orange);
+  --color-gruvbox-yellow: var(--gb-yellow);
+  --color-gruvbox-hover: var(--gb-hover);
+  --color-gruvbox-green: var(--gb-green);
+  --color-gruvbox-aqua: var(--gb-aqua);
+  --color-gruvbox-purple: var(--gb-purple);
+  --color-gruvbox-error: var(--gb-error);
+}
+
 html, body {
   margin: 0;
   padding: 0;
   font-family: "Space Grotesk", sans-serif;
-  background: #0a0a0a;
-  color: #f3f4f6;
+  background-color: var(--gb-bg);
+  color: var(--gb-fg);
   scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 @layer utilities {

@@ -11,25 +11,29 @@ export const Home = () => {
     >
       <RevealOnScroll>
         <div className="text-center z-10 px-4">
-          {/* Adicionar lib de letras aleatórias + texto na esquerda foto na direita*/}
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-linear-to-r from-blue-500 bg-clip-text to-cyan-400 ">
-            {t('helloMessage')} <br />
-            <span className="text-transparent">Armando Vinicius</span>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            <span className="bg-linear-to-r from-gruvbox-orange to-gruvbox-red bg-clip-text text-transparent">
+              {t('helloMessage')}
+            </span>
+            <br />
+            <span className="bg-linear-to-r from-gruvbox-yellow to-gruvbox-hover bg-clip-text text-transparent">
+              Armando Vinicius
+            </span>
           </h1>
 
-          <p className="text-gray-400 text-lg mb-8 max-w-lg mx-auto">
+          <p className="text-gruvbox-muted text-lg mb-8 max-w-lg mx-auto">
             {t('introduction')}
           </p>
           <div className="flex justify-center space-x-4">
             <a
               href="#projects"
-              className="bg-blue-500 text-white py-3 px-6 rounded font-medium transition relative overflow-hidden hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.4)]"
+              className="bg-gruvbox-yellow text-gruvbox-nav py-3 px-6 rounded font-bold transition relative overflow-hidden hover:bg-gruvbox-hover hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(215,153,33,0.4)]"
             >
               {t('btnProjects')}
             </a>
             <a
               href="#contact"
-              className="border border-blue-500/50 text-blue-500 py-3 px-6 rounded font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:bg-blue-500/10"
+              className="border border-gruvbox-aqua/50 text-gruvbox-aqua py-3 px-6 rounded font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_20px_rgba(131,165,152,0.3)] hover:bg-gruvbox-aqua/10 hover:border-gruvbox-aqua"
             >
               {t('btnContact')}
             </a>
