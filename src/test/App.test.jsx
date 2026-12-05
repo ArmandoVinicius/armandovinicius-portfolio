@@ -135,6 +135,20 @@ describe('Portfolio interactive components', () => {
       expect(emailjs.sendForm).toHaveBeenCalledTimes(1);
     });
 
+    expect(emailjs.sendForm).toHaveBeenCalledWith(
+      'srv_123',
+      'tpl_123',
+      expect.any(HTMLFormElement),
+      {
+        publicKey: 'pub_123',
+        blockHeadless: true,
+        limitRate: {
+          id: 'portfolio-contact',
+          throttle: 10000,
+        },
+      },
+    );
+
     expect(screen.getByRole('status')).toHaveTextContent(/Message sent successfully/i);
     expect(nameInput).toHaveValue('');
     expect(emailInput).toHaveValue('');

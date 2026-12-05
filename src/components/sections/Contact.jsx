@@ -45,7 +45,14 @@ export const Contact = () => {
     setStatus(null);
 
     try {
-      await emailjs.sendForm(serviceId, templateId, e.target, publicKey);
+      await emailjs.sendForm(serviceId, templateId, e.target, {
+        publicKey,
+        blockHeadless: true,
+        limitRate: {
+          id: 'portfolio-contact',
+          throttle: 10000,
+        },
+      });
       setStatus({ type: 'success', messageKey: 'alertMessage' });
       setFormData({ name: '', email: '', message: '' });
     } catch {
@@ -83,6 +90,7 @@ export const Contact = () => {
                 name="name"
                 value={formData.name}
                 required
+                maxLength={100}
                 disabled={isSending}
                 className="w-full bg-gruvbox-nav border border-gruvbox-border rounded-lg px-4 py-3 text-gruvbox-fg placeholder-gruvbox-muted transition focus:outline-none focus:border-gruvbox-yellow focus:ring-1 focus:ring-gruvbox-yellow disabled:opacity-60"
                 placeholder={t('placeholderName')}
@@ -103,6 +111,7 @@ export const Contact = () => {
                 name="email"
                 value={formData.email}
                 required
+                maxLength={150}
                 disabled={isSending}
                 className="w-full bg-gruvbox-nav border border-gruvbox-border rounded-lg px-4 py-3 text-gruvbox-fg placeholder-gruvbox-muted transition focus:outline-none focus:border-gruvbox-yellow focus:ring-1 focus:ring-gruvbox-yellow disabled:opacity-60"
                 placeholder={t('placeholderEmail')}
@@ -122,6 +131,7 @@ export const Contact = () => {
                 name="message"
                 required
                 disabled={isSending}
+                maxLength={2000}
                 value={formData.message}
                 rows={5}
                 className="w-full bg-gruvbox-nav border border-gruvbox-border rounded-lg px-4 py-3 text-gruvbox-fg placeholder-gruvbox-muted transition focus:outline-none focus:border-gruvbox-yellow focus:ring-1 focus:ring-gruvbox-yellow disabled:opacity-60 resize-y"
