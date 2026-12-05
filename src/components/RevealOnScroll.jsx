@@ -4,19 +4,32 @@ export const RevealOnScroll = ({ children }) => {
   const ref = useRef(null);
 
   useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      element.classList.add('visible');
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          ref.current.classList.add('visible');
+          element.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.2, rootMargin: '0px 0px -50px 0px' },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
     );
 
-    if (ref.current) observer.observe(ref.current);
+    observer.observe(element);
 
     return () => observer.disconnect();
-  });
+  }, []);
 
   return (
     <div ref={ref} className="reveal w-full">

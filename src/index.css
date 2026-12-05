@@ -3,37 +3,39 @@
 :root {
   /* Default: Gruvbox Dark */
   --gb-bg: #282828;
-  --gb-nav: #1D2021;
-  --gb-card: #3C3836;
+  --gb-nav: #1d2021;
+  --gb-card: #3c3836;
   --gb-border: #504945;
-  --gb-fg: #EBDBB2;
-  --gb-muted: #A89984;
-  --gb-red: #FB4934;
-  --gb-orange: #FE8019;
-  --gb-yellow: #D79921;
-  --gb-hover: #FABD2F;
-  --gb-green: #98971A;
-  --gb-aqua: #83A598;
-  --gb-purple: #D3869B;
-  --gb-error: #CC241D;
+  --gb-fg: #ebdbb2;
+  --gb-muted: #a89984;
+  --gb-red: #fb4934;
+  --gb-orange: #fe8019;
+  --gb-yellow: #d79921;
+  --gb-hover: #fabd2f;
+  --gb-green: #98971a;
+  --gb-aqua: #83a598;
+  --gb-purple: #d3869b;
+  --gb-error: #cc241d;
+  --gb-grid-dot: rgba(168, 153, 132, 0.14);
 }
 
-[data-theme="light"] {
+[data-theme='light'] {
   /* Gruvbox Light */
-  --gb-bg: #FBF1C7;
-  --gb-nav: #F2E5BC;
-  --gb-card: #EBDBB2;
-  --gb-border: #D5C4A1;
-  --gb-fg: #3C3836;
-  --gb-muted: #665C54;
-  --gb-red: #9D0006;
-  --gb-orange: #D65D0E;
-  --gb-yellow: #B57614;
-  --gb-hover: #D79921;
-  --gb-green: #79740E;
+  --gb-bg: #fbf1c7;
+  --gb-nav: #f2e5bc;
+  --gb-card: #ebdbb2;
+  --gb-border: #d5c4a1;
+  --gb-fg: #3c3836;
+  --gb-muted: #665c54;
+  --gb-red: #9d0006;
+  --gb-orange: #d65d0e;
+  --gb-yellow: #b57614;
+  --gb-hover: #d79921;
+  --gb-green: #79740e;
   --gb-aqua: #076678;
-  --gb-purple: #8F3F71;
-  --gb-error: #9D0006;
+  --gb-purple: #8f3f71;
+  --gb-error: #9d0006;
+  --gb-grid-dot: rgba(102, 92, 84, 0.16);
 }
 
 @theme {
@@ -51,21 +53,42 @@
   --color-gruvbox-aqua: var(--gb-aqua);
   --color-gruvbox-purple: var(--gb-purple);
   --color-gruvbox-error: var(--gb-error);
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   background-color: var(--gb-bg);
   color: var(--gb-fg);
   scroll-behavior: smooth;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background-color: var(--gb-yellow);
+  color: var(--gb-nav);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gb-yellow);
+  outline-offset: 2px;
+}
+
+.bg-gruvbox-grid {
+  background-image: radial-gradient(var(--gb-grid-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @layer utilities {
   @keyframes blink {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
     }
     50% {
@@ -94,10 +117,30 @@ html, body {
 .reveal {
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
 }
 
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-blink,
+  .animate-loading-bar {
+    animation: none;
+  }
 }
