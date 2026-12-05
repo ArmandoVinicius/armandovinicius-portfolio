@@ -1,15 +1,26 @@
+import resumeEnUrl from '../assets/resume/Armando_Vinicius_Resume_EN.pdf';
+import resumePtUrl from '../assets/resume/Armando_Vinicius_Curriculo_PT.pdf';
+
 export const PROFILE = {
   name: 'Armando Vinicius',
   handle: 'vinicius.armand0',
   email: 'armando.vinicius12@gmail.com',
   github: 'https://github.com/ArmandoVinicius',
+  linkedin: 'https://www.linkedin.com/in/armando-vinicius/',
   company: {
     name: 'JusDigital',
     url: 'https://ju.jusdigital.app/',
   },
-  // Optional fields: set URLs when ready to display them across the UI
-  linkedin: null,
-  resumeUrl: null,
+  resumes: {
+    pt: {
+      url: resumePtUrl,
+      filename: 'Armando_Vinicius_Curriculo_PT.pdf',
+    },
+    en: {
+      url: resumeEnUrl,
+      filename: 'Armando_Vinicius_Resume_EN.pdf',
+    },
+  },
 };
 
 export const SKILL_GROUPS = [

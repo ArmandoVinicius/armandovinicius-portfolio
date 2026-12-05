@@ -6,6 +6,7 @@ import i18n from '../i18n';
 import App from '../App';
 import { LanguageToggle } from '../components/LanguageToggle';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { ResumeDropdown } from '../components/ui/ResumeDropdown';
 import { Achievements } from '../components/sections/Achievements';
 import { Contact } from '../components/sections/Contact';
 
@@ -111,6 +112,23 @@ describe('Portfolio interactive components', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent(/not configured in this environment/i);
     expect(emailjs.sendForm).not.toHaveBeenCalled();
+  });
+
+  it('opens resume language menu with PT and EN PDF downloads and closes on Escape', async () => {
+    const user = userEvent.setup();
+    render(<ResumeDropdown />);
+
+    const trigger = screen.getByRole('button', { name: /choose resume language/i });
+    await user.click(trigger);
+
+    const ptLink = screen.getByRole('menuitem', { name: /português \(pdf\)/i });
+    const enLink = screen.getByRole('menuitem', { name: /english \(pdf\)/i });
+
+    expect(ptLink).toHaveAttribute('download', 'Armando_Vinicius_Curriculo_PT.pdf');
+    expect(enLink).toHaveAttribute('download', 'Armando_Vinicius_Resume_EN.pdf');
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
   it('submits contact form via EmailJS and shows success status', async () => {

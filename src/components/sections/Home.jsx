@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { PROFILE } from '../../data/profile';
 import { RevealOnScroll } from '../RevealOnScroll';
 import { GitHubIcon } from '../ui/GitHubIcon';
+import { LinkedInIcon } from '../ui/LinkedInIcon';
+import { ResumeDropdown } from '../ui/ResumeDropdown';
 
 export const Home = () => {
   const { t } = useTranslation();
@@ -43,9 +45,10 @@ export const Home = () => {
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{t('btnContact')}</span>
             </a>
+            <ResumeDropdown />
           </div>
 
-          <div className="mt-7 flex justify-center items-center gap-4 text-sm text-gruvbox-muted">
+          <div className="mt-7 flex flex-wrap justify-center items-center gap-4 text-sm text-gruvbox-muted">
             <a
               href={PROFILE.github}
               target="_blank"
@@ -54,6 +57,18 @@ export const Home = () => {
             >
               <GitHubIcon className="w-4 h-4" />
               <span>GitHub</span>
+            </a>
+            <span aria-hidden="true" className="text-gruvbox-border">
+              ·
+            </span>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-gruvbox-hover transition-colors font-mono"
+            >
+              <LinkedInIcon className="w-4 h-4" />
+              <span>LinkedIn</span>
             </a>
             <span aria-hidden="true" className="text-gruvbox-border">
               ·

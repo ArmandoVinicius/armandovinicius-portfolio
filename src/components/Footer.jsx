@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { NAV_LINKS } from '../data/navigation';
 import { PROFILE } from '../data/profile';
 import { GitHubIcon } from './ui/GitHubIcon';
+import { LinkedInIcon } from './ui/LinkedInIcon';
 
 export const Footer = () => {
   const { t } = useTranslation();
@@ -52,6 +53,15 @@ export const Footer = () => {
                 className="p-2 rounded-lg bg-gruvbox-card border border-gruvbox-border text-gruvbox-fg hover:text-gruvbox-hover hover:border-gruvbox-yellow/50 transition"
               >
                 <GitHubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-2 rounded-lg bg-gruvbox-card border border-gruvbox-border text-gruvbox-fg hover:text-gruvbox-hover hover:border-gruvbox-yellow/50 transition"
+              >
+                <LinkedInIcon className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}

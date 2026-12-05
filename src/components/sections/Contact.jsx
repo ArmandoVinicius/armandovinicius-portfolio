@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { PROFILE } from '../../data/profile';
 import { RevealOnScroll } from '../RevealOnScroll';
 import { GitHubIcon } from '../ui/GitHubIcon';
+import { LinkedInIcon } from '../ui/LinkedInIcon';
 
 export const Contact = () => {
   const { t } = useTranslation();
@@ -218,6 +219,16 @@ export const Contact = () => {
             >
               <GitHubIcon className="w-4 h-4" />
               <span>GitHub</span>
+            </a>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-gruvbox-hover transition-colors"
+            >
+              <LinkedInIcon className="w-4 h-4" />
+              <span>LinkedIn</span>
             </a>
           </div>
         </div>
